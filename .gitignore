@@ -1,0 +1,17 @@
+# Downloaded tools/binaries — never commit, document install steps in README instead
+tools/
+android-sdk/
+*.zip
+*.jar
+
+# Extracted APKs — large, and arguably sensitive device data
+data/raw_apks/
+data/dedup_apks/
+
+# Analysis outputs — regenerable, don't bloat the repo
+results/
+logs/
+
+# Python
+__pycache__/
+*.pyc

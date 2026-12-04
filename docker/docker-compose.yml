@@ -1,0 +1,46 @@
+
+services:
+  mobsf:
+    image: opensecurity/mobile-security-framework-mobsf:latest
+    container_name: mobsf-triage
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ../data:/shared/data
+      - mobsf_db:/root/.MobSF/db
+
+    restart: unless-stopped
+
+  taint-pipeline:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+
+    container_name: taint-pipeline
+
+    depends_on:
+      - mobsf
+
+    environment:
+      MOBSF_URL: http://mobsf:8000
+      JAVA_HOME: /opt/java/openjdk
+      MOBSF_API_KEY: ${MOBSF_API_KEY:-}
+      ANDROID_JARS: /workspace/tools/android-platforms
+
+    volumes:
+      - ../data:/workspace/data
+      - ../scripts:/workspace/scripts
+      - ../tools:/workspace/tools
+      - ../results:/workspace/results
+      - ../logs:/workspace/logs
+      - ../android-sdk:/opt/android-sdk
+
+    working_dir: /workspace
+
+    tty: true
+    stdin_open: true
+
+volumes:
+  mobsf_db:
